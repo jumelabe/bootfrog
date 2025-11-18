@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance Recording{% endblock %}
+
+{% block content %}
+<h2>Attendance Recording</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('index') }}" class="btn">Back to Menu</a>
+</div>
+
+<!-- Record Attendance Form -->
+<h3>Record Attendance Here</h3>
+<form method="POST" action="{{ url_for('add_attendance') }}">
+    <div class="form-inline">
+        <div class="form-group">
+            <label for="empID">Employee:</label>
+            <select id="empID" name="empID" required>
+                <option value="">Select Employee</option>
+                {% for emp in employees %}
+                <option value="{{ emp['empID'] }}">{{ emp['empLName'] }}, {{ emp['empFName'] }} (ID: {{ emp['empID'] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="attDate">Date:</label>
+            <input type="date" id="attDate" name="attDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="attTimeIn">Time In:</label>
+            <input type="time" id="attTimeIn" name="attTimeIn" required>
+        </div>
+
+        <div class="form-group">
+            <label for="attTimeOut">Time Out:</label>
+            <input type="time" id="attTimeOut" name="attTimeOut" required>
+        </div>
+    </div>
+
+    <input type="submit" value="Record Attendance">
+</form>
+
+<!-- View All Attendance Records -->
+<h3>All Attendance Records</h3>
+{% if attendance_records %}
+    <table>
+        <thead>
+            <tr>
+                <th>RN</th>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for att in attendance_records %}
+            <tr>
+                <td>{{ att['attRN'] }}</td>
+                <td>{{ att['empID'] }}</td>
+                <td>{{ att['empLName'] }}, {{ att['empFName'] }}</td>
+                <td>{{ att['attTimeIn'] }}</td>
+                <td>{{ att['attTimeOut'] }}</td>
+                <td>{{ att['attStat'] }}</td>
+                <td>
+                    {% if att['attStat'] == 'Active' %}
+                    <form method="POST" action="{{ url_for('cancel_attendance', att_rn=att['attRN']) }}" style="display: inline;" onsubmit="return confirm('Cancel this attendance record?');">
+                        <button type="submit" class="btn-warning btn-small">Cancel</button>
+                    </form>
+                    {% else %}
+                    <span style="color: #999;">Cancelled</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No attendance records found.</p>
+{% endif %}
+{% endblock %}

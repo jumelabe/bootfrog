@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Registration{% endblock %}
+
+{% block content %}
+<h2>Participant Registration Page</h2>
+
+<!-- Registration Form -->
+<h3>Register Participant to Event</h3>
+<form method="POST" action="{{ url_for('register') }}">
+    <label>Select Participant:</label><br>
+    <select name="partID" required>
+        <option value="">-- Choose --</option>
+        {% for participant in participants %}
+            <option value="{{ participant['partID'] }}">
+                {{ participant['partFName'] }} {{ participant['partLName'] }} (Discount: {{ "%.0f"|format(participant['partDiscRate'] * 100) }}%)
+            </option>
+        {% endfor %}
+    </select><br>
+
+    <label>Select Event:</label><br>
+    <select name="evCode" required>
+        <option value="">-- Choose --</option>
+        {% for event in events %}
+            <option value="{{ event['evCode'] }}">
+                {{ event['evName'] }} - {{ event['evDate'] }} (Fee: ${{ "%.2f"|format(event['evRFee']) }})
+            </option>
+        {% endfor %}
+    </select><br>
+
+    <label>Payment Mode:</label><br>
+    <select name="regPMode" required>
+        <option value="">-- Choose --</option>
+        <option value="Card">Card</option>
+        <option value="Cash">Cash</option>
+    </select><br><br>
+
+    <input type="submit" value="Register Now!">
+</form>
+
+<p style="background-color: #FFFFCC; padding: 10px; border: 1px solid #999;">
+    <b>NOTE:</b> Fee will be computed automatically!<br>
+    Formula: regTotFee = evRFee - (evRFee × partDiscRate)
+</p>
+
+<!-- View All Registrations -->
+<h3>All Registrations (Latest First)</h3>
+{% if registrations %}
+    <table border="1">
+        <tr>
+            <th>Reg ID</th>
+            <th>Participant</th>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Fee Paid</th>
+            <th>Payment</th>
+        </tr>
+        {% for registration in registrations %}
+        <tr>
+            <td>{{ registration['regCode'] }}</td>
+            <td>{{ registration['participantName'] }}</td>
+            <td>{{ registration['evName'] }}</td>
+            <td>{{ registration['regDate'] }}</td>
+            <td>${{ "%.2f"|format(registration['regTotFee']) }}</td>
+            <td>{{ registration['regPMode'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p><i>No registrations yet!</i></p>
+{% endif %}
+
+{% endblock %}

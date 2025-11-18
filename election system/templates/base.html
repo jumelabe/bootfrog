@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Election System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Election System</h1>
+
+    <div class="container">
+        <p style="text-align: center; background-color: lightgray; padding: 10px;">
+            <a href="{{ url_for('index') }}">Home</a> |
+            <a href="{{ url_for('login') }}">Login</a> |
+            <a href="{{ url_for('tally') }}">Results</a> |
+            <a href="{{ url_for('winners') }}">Winners</a> |
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        </p>
+
+        <hr>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>Election System 2025</p>
+    </footer>
+</body>
+</html>

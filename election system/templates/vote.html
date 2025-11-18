@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Vote{% endblock %}
+
+{% block content %}
+<h2>Cast Your Vote</h2>
+
+<p><b>Voter:</b> {{ session['voter_name'] }}</p>
+<p style="color:red;">You can only vote once. Review your choices carefully.</p>
+<p><a href="{{ url_for('logout') }}">Logout</a></p>
+
+<hr>
+
+<form method="POST" action="{{ url_for('vote') }}" id="voteForm">
+    {% for data in voting_data %}
+        <h3>{{ data.position['posName'] }}</h3>
+        <p>Select up to {{ data.position['numOfPositions'] }} candidate(s)</p>
+
+        <table>
+            <tr>
+                <th>Select</th>
+                <th>Candidate Name</th>
+            </tr>
+            {% for candidate in data.candidates %}
+            <tr>
+                <td>
+                    <input type="checkbox"
+                           name="candidates"
+                           value="{{ candidate['candID'] }}"
+                           class="position-{{ data.position['posID'] }}"
+                           onchange="checkLimit({{ data.position['posID'] }}, {{ data.position['numOfPositions'] }})">
+                </td>
+                <td>{{ candidate['candFName'] }} {{ candidate['candMName'] }} {{ candidate['candLName'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p id="warning-{{ data.position['posID'] }}" style="color:red; display:none;">Maximum reached!</p>
+
+        <hr>
+    {% endfor %}
+
+    <p>
+        <button type="submit">Submit Vote</button>
+        <a href="{{ url_for('logout') }}">Cancel</a>
+    </p>
+</form>
+
+<script>
+function checkLimit(posID, max) {
+    const checkboxes = document.querySelectorAll('.position-' + posID);
+    const checked = document.querySelectorAll('.position-' + posID + ':checked');
+    const warning = document.getElementById('warning-' + posID);
+
+    if (checked.length >= max) {
+        warning.style.display = 'block';
+        checkboxes.forEach(cb => {
+            if (!cb.checked) cb.disabled = true;
+        });
+    } else {
+        warning.style.display = 'none';
+        checkboxes.forEach(cb => cb.disabled = false);
+    }
+}
+
+document.getElementById('voteForm').addEventListener('submit', function(e) {
+    const checked = document.querySelectorAll('input[name="candidates"]:checked');
+    if (checked.length === 0) {
+        e.preventDefault();
+        alert('Please select at least one candidate!');
+        return false;
+    }
+
+    if (!confirm('Submit your vote? This cannot be undone.')) {
+        e.preventDefault();
+        return false;
+    }
+});
+</script>
+{% endblock %}

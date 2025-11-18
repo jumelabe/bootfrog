@@ -1,0 +1,127 @@
+/* my first stylesheet */
+
+body {
+    background-color: #E8E8E8;
+    font-family: Arial;
+}
+
+header {
+    background-color: #4169E1;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background-color: #808080;
+    padding: 10px;
+}
+
+nav ul {
+    list-style-type: none;
+}
+
+nav li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    background-color: white;
+    padding: 20px;
+    margin: 20px;
+}
+
+h2 {
+    color: #0000CD;
+    text-decoration: underline;
+}
+
+h3 {
+    color: #006400;
+}
+
+form {
+    background-color: #F0F0F0;
+    padding: 15px;
+    border: 1px solid #666;
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 5px;
+    margin: 5px;
+}
+
+select {
+    padding: 5px;
+    margin: 5px;
+}
+
+button {
+    background-color: #228B22;
+    color: white;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+input[type="submit"] {
+    background-color: #228B22;
+    color: white;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.btn-danger {
+    background-color: #DC143C;
+    color: white;
+    padding: 8px;
+}
+
+.btn-success {
+    background-color: #228B22;
+}
+
+table {
+    width: 100%;
+}
+
+th {
+    background-color: #4169E1;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 8px;
+}
+
+.message {
+    padding: 10px;
+    margin: 10px;
+}
+
+.success {
+    background-color: #90EE90;
+}
+
+.error {
+    background-color: #FFB6C1;
+}
+
+footer {
+    background-color: #696969;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}

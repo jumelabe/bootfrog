@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Positions Management{% endblock %}
+
+{% block content %}
+<h2>Positions Management</h2>
+
+<p><a href="{{ url_for('admin_dashboard') }}">Back to Admin</a></p>
+
+<hr>
+
+<h3>Add Position</h3>
+<form method="POST" action="{{ url_for('add_position') }}">
+    <p><label>Position Name:</label><br>
+    <input type="text" name="posName" required></p>
+
+    <p><label>Number of Positions:</label><br>
+    <input type="number" name="numOfPositions" min="1" required></p>
+
+    <p><label>Status:</label><br>
+    <select name="posStat" required>
+        <option value="open">Open</option>
+        <option value="closed">Closed</option>
+    </select></p>
+
+    <input type="submit" value="Add Position">
+</form>
+
+<hr>
+
+<h3>All Positions</h3>
+{% if positions %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Positions</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for pos in positions %}
+        <tr>
+            <td>{{ pos['posID'] }}</td>
+            <td>{{ pos['posName'] }}</td>
+            <td>{{ pos['numOfPositions'] }}</td>
+            <td>{{ pos['posStat'] }}</td>
+            <td>
+                <button onclick="showEdit({{ pos['posID'] }})">Edit</button>
+                {% if pos['posStat'] == 'open' %}
+                | <form method="POST" action="{{ url_for('deactivate_position', position_id=pos['posID']) }}" style="display:inline;">
+                    <button type="submit">Deactivate</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        <tr id="edit-{{ pos['posID'] }}" style="display:none;">
+            <td colspan="5" style="background-color: #fffacd;">
+                <h3>Edit Position: {{ pos['posName'] }}</h3>
+                <form method="POST" action="{{ url_for('update_position', position_id=pos['posID']) }}">
+                    <p><label>Position Name:</label><br>
+                    <input type="text" name="posName" value="{{ pos['posName'] }}" required></p>
+
+                    <p><label>Number of Positions:</label><br>
+                    <input type="number" name="numOfPositions" value="{{ pos['numOfPositions'] }}" min="1" required></p>
+
+                    <p><label>Status:</label><br>
+                    <select name="posStat" required>
+                        <option value="open" {% if pos['posStat'] == 'open' %}selected{% endif %}>Open</option>
+                        <option value="closed" {% if pos['posStat'] == 'closed' %}selected{% endif %}>Closed</option>
+                    </select></p>
+
+                    <button type="submit">Save Changes</button>
+                    <button type="button" onclick="hideEdit({{ pos['posID'] }})">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No positions found.</p>
+{% endif %}
+
+<script>
+function showEdit(id) {
+    // Hide all edit rows first
+    var allEdits = document.querySelectorAll('[id^="edit-"]');
+    allEdits.forEach(function(row) {
+        row.style.display = 'none';
+    });
+
+    // Show the selected edit row
+    document.getElementById('edit-' + id).style.display = 'table-row';
+}
+
+function hideEdit(id) {
+    document.getElementById('edit-' + id).style.display = 'none';
+}
+</script>
+{% endblock %}

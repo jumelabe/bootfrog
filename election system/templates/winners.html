@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Election Winners{% endblock %}
+
+{% block content %}
+<h2>Election Winners</h2>
+
+<p>
+    <a href="{{ url_for('index') }}">Home</a> |
+    <a href="{{ url_for('tally') }}">View Full Results</a>
+</p>
+
+<hr>
+
+{% for data in winners_data %}
+    <h3>{{ data.position['posName'] }}</h3>
+
+    {% if data.winners %}
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Winner</th>
+                <th>Votes</th>
+            </tr>
+            {% for winner in data.winners %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td><b>{{ winner['candFName'] }} {{ winner['candMName'] }} {{ winner['candLName'] }}</b></td>
+                <td>{{ winner['candVotes'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No votes yet for this position.</p>
+    {% endif %}
+
+    <hr>
+{% endfor %}
+
+{% endblock %}

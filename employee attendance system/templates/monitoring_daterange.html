@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitoring by Date Range{% endblock %}
+
+{% block content %}
+<h2>Attendance Monitoring by Date Range</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('monitoring') }}" class="btn">Back to Monitoring</a>
+</div>
+
+<!-- Date Range Selection Form -->
+<h3>Select Date Range</h3>
+<form method="POST" action="{{ url_for('monitoring_daterange') }}">
+    <div class="form-inline">
+        <div class="form-group">
+            <label for="date_from">From:</label>
+            <input type="date" id="date_from" name="date_from" required>
+        </div>
+
+        <div class="form-group">
+            <label for="date_to">To:</label>
+            <input type="date" id="date_to" name="date_to" required>
+        </div>
+    </div>
+    <input type="submit" value="View Attendance">
+</form>
+
+{% if records is defined %}
+<div style="margin-top: 30px;">
+    <h3>Attendance Records from {{ date_from }} to {{ date_to }}</h3>
+
+    {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>RN</th>
+                    <th>Employee ID</th>
+                    <th>Employee Name</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Hours Worked</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record['attRN'] }}</td>
+                    <td>{{ record['empID'] }}</td>
+                    <td>{{ record['empName'] }}</td>
+                    <td>{{ record['attTimeIn'] }}</td>
+                    <td>{{ record['attTimeOut'] }}</td>
+                    <td>{{ record['hours'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Summary -->
+        <div class="summary-box">
+            <h3>Summary</h3>
+            <div class="summary-item">
+                <span class="summary-label">Total Hours for Period:</span>
+                <span class="summary-value">{{ total_hours }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Date Generated:</span>
+                <span>{{ date_generated }}</span>
+            </div>
+        </div>
+    {% else %}
+        <p>No attendance records found for this date range.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

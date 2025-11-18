@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Voters Management{% endblock %}
+
+{% block content %}
+<h2>Voters Management</h2>
+
+<p><a href="{{ url_for('admin_dashboard') }}">Back to Admin</a></p>
+
+<hr>
+
+<h3>Add Voter</h3>
+<form method="POST" action="{{ url_for('add_voter') }}">
+    <p><label>First Name:</label><br>
+    <input type="text" name="voterFName" required></p>
+
+    <p><label>Middle Name:</label><br>
+    <input type="text" name="voterMName"></p>
+
+    <p><label>Last Name:</label><br>
+    <input type="text" name="voterLName" required></p>
+
+    <p><label>Password:</label><br>
+    <input type="text" name="voterPass" required></p>
+
+    <p><label>Status:</label><br>
+    <select name="voterStat" required>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select></p>
+
+    <input type="submit" value="Add Voter">
+</form>
+
+<hr>
+
+<h3>All Voters</h3>
+{% if voters %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Voted</th>
+            <th>Actions</th>
+        </tr>
+        {% for voter in voters %}
+        <tr>
+            <td>{{ voter['voterID'] }}</td>
+            <td>{{ voter['voterFName'] }} {{ voter['voterMName'] }} {{ voter['voterLName'] }}</td>
+            <td>{{ voter['voterStat'] }}</td>
+            <td>{{ voter['voted'] }}</td>
+            <td>
+                <button onclick="showEdit({{ voter['voterID'] }})">Edit</button>
+                {% if voter['voterStat'] == 'active' %}
+                | <form method="POST" action="{{ url_for('deactivate_voter', voter_id=voter['voterID']) }}" style="display:inline;">
+                    <button type="submit">Deactivate</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        <tr id="edit-{{ voter['voterID'] }}" style="display:none;">
+            <td colspan="5" style="background-color: #fffacd;">
+                <h3>Edit Voter: {{ voter['voterFName'] }} {{ voter['voterLName'] }}</h3>
+                <form method="POST" action="{{ url_for('update_voter', voter_id=voter['voterID']) }}">
+                    <p><label>First Name:</label><br>
+                    <input type="text" name="voterFName" value="{{ voter['voterFName'] }}" required></p>
+
+                    <p><label>Middle Name:</label><br>
+                    <input type="text" name="voterMName" value="{{ voter['voterMName'] if voter['voterMName'] else '' }}"></p>
+
+                    <p><label>Last Name:</label><br>
+                    <input type="text" name="voterLName" value="{{ voter['voterLName'] }}" required></p>
+
+                    <p><label>Password:</label><br>
+                    <input type="text" name="voterPass" value="{{ voter['voterPass'] }}" required></p>
+
+                    <p><label>Status:</label><br>
+                    <select name="voterStat" required>
+                        <option value="active" {% if voter['voterStat'] == 'active' %}selected{% endif %}>Active</option>
+                        <option value="inactive" {% if voter['voterStat'] == 'inactive' %}selected{% endif %}>Inactive</option>
+                    </select></p>
+
+                    <button type="submit">Save Changes</button>
+                    <button type="button" onclick="hideEdit({{ voter['voterID'] }})">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No voters found.</p>
+{% endif %}
+
+<script>
+function showEdit(id) {
+    var allEdits = document.querySelectorAll('[id^="edit-"]');
+    allEdits.forEach(function(row) {
+        row.style.display = 'none';
+    });
+    document.getElementById('edit-' + id).style.display = 'table-row';
+}
+
+function hideEdit(id) {
+    document.getElementById('edit-' + id).style.display = 'none';
+}
+</script>
+{% endblock %}

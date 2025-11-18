@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - UC Main Intramurals System{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Register</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 20px;">Create a new account</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label for="userName">Username (ID Number):</label>
+                <input type="text" id="userName" name="userName" placeholder="Enter your ID number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role:</label>
+                <select id="role" name="role" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="admin">Admin</option>
+                    <option value="athlete">Athlete</option>
+                    <option value="tournament manager">Tournament Manager</option>
+                    <option value="coach">Coach</option>
+                    <option value="dean">Dean</option>
+                </select>
+            </div>
+
+            <input type="submit" value="Register" style="width: 100%;">
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Already have an account? <a href="{{ url_for('login') }}" style="color: #1a472a; font-weight: bold;">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

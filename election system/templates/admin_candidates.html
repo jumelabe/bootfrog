@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Candidates Management{% endblock %}
+
+{% block content %}
+<h2>Candidates Management</h2>
+
+<p><a href="{{ url_for('admin_dashboard') }}">Back to Admin</a></p>
+
+<hr>
+
+<h3>Add Candidate</h3>
+<form method="POST" action="{{ url_for('add_candidate') }}">
+    <p><label>First Name:</label><br>
+    <input type="text" name="candFName" required></p>
+
+    <p><label>Middle Name:</label><br>
+    <input type="text" name="candMName"></p>
+
+    <p><label>Last Name:</label><br>
+    <input type="text" name="candLName" required></p>
+
+    <p><label>Position:</label><br>
+    <select name="posID" required>
+        <option value="">-- Select --</option>
+        {% for position in positions %}
+            <option value="{{ position['posID'] }}">{{ position['posName'] }}</option>
+        {% endfor %}
+    </select></p>
+
+    <p><label>Status:</label><br>
+    <select name="candStat" required>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select></p>
+
+    <input type="submit" value="Add Candidate">
+</form>
+
+<hr>
+
+<h3>All Candidates</h3>
+{% if candidates %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for cand in candidates %}
+        <tr>
+            <td>{{ cand['candID'] }}</td>
+            <td>{{ cand['candFName'] }} {{ cand['candMName'] }} {{ cand['candLName'] }}</td>
+            <td>{{ cand['posName'] }}</td>
+            <td>{{ cand['candStat'] }}</td>
+            <td>
+                <button onclick="showEdit({{ cand['candID'] }})">Edit</button>
+                {% if cand['candStat'] == 'active' %}
+                | <form method="POST" action="{{ url_for('deactivate_candidate', candidate_id=cand['candID']) }}" style="display:inline;">
+                    <button type="submit">Deactivate</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        <tr id="edit-{{ cand['candID'] }}" style="display:none;">
+            <td colspan="5" style="background-color: #fffacd;">
+                <h3>Edit Candidate: {{ cand['candFName'] }} {{ cand['candLName'] }}</h3>
+                <form method="POST" action="{{ url_for('update_candidate', candidate_id=cand['candID']) }}">
+                    <p><label>First Name:</label><br>
+                    <input type="text" name="candFName" value="{{ cand['candFName'] }}" required></p>
+
+                    <p><label>Middle Name:</label><br>
+                    <input type="text" name="candMName" value="{{ cand['candMName'] if cand['candMName'] else '' }}"></p>
+
+                    <p><label>Last Name:</label><br>
+                    <input type="text" name="candLName" value="{{ cand['candLName'] }}" required></p>
+
+                    <p><label>Position:</label><br>
+                    <select name="posID" required>
+                        {% for position in positions %}
+                            <option value="{{ position['posID'] }}" {% if position['posID'] == cand['posID'] %}selected{% endif %}>
+                                {{ position['posName'] }}
+                            </option>
+                        {% endfor %}
+                    </select></p>
+
+                    <p><label>Status:</label><br>
+                    <select name="candStat" required>
+                        <option value="active" {% if cand['candStat'] == 'active' %}selected{% endif %}>Active</option>
+                        <option value="inactive" {% if cand['candStat'] == 'inactive' %}selected{% endif %}>Inactive</option>
+                    </select></p>
+
+                    <button type="submit">Save Changes</button>
+                    <button type="button" onclick="hideEdit({{ cand['candID'] }})">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No candidates found.</p>
+{% endif %}
+
+<script>
+function showEdit(id) {
+    var allEdits = document.querySelectorAll('[id^="edit-"]');
+    allEdits.forEach(function(row) {
+        row.style.display = 'none';
+    });
+    document.getElementById('edit-' + id).style.display = 'table-row';
+}
+
+function hideEdit(id) {
+    document.getElementById('edit-' + id).style.display = 'none';
+}
+</script>
+{% endblock %}

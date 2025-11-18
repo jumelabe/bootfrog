@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu - Employee Attendance System{% endblock %}
+
+{% block content %}
+<h2>Menu / Index Page</h2>
+<p style="font-size: 18px; margin-bottom: 20px;">Choose your Transaction:</p>
+
+<div class="menu-grid">
+    <div class="menu-card">
+        <h3>Departments Management</h3>
+        <p>Add, update, and manage department information</p>
+        <a href="{{ url_for('departments') }}" class="btn" style="margin-top: 15px;">Go to Departments</a>
+    </div>
+
+    <div class="menu-card">
+        <h3>Employees Management</h3>
+        <p>Add, update, and manage employee records</p>
+        <a href="{{ url_for('employees') }}" class="btn" style="margin-top: 15px;">Go to Employees</a>
+    </div>
+
+    <div class="menu-card">
+        <h3>Attendance Recording</h3>
+        <p>Record employee time in and time out</p>
+        <a href="{{ url_for('attendance') }}" class="btn" style="margin-top: 15px;">Record Attendance</a>
+    </div>
+
+    <div class="menu-card">
+        <h3>Attendance Monitoring</h3>
+        <p>View attendance reports by employee or date range</p>
+        <a href="{{ url_for('monitoring') }}" class="btn" style="margin-top: 15px;">View Reports</a>
+    </div>
+</div>
+
+<div style="background: #f9f9f9; padding: 20px; border: 1px solid #ddd; margin-top: 30px;">
+    <h3>System Features</h3>
+    <ul style="margin-left: 30px; line-height: 2;">
+        <li><strong>Departments Management:</strong> Manage department codes, names, heads, and contact numbers</li>
+        <li><strong>Employees Management:</strong> Track employee details including department and hourly rates</li>
+        <li><strong>Attendance Recording:</strong> Record daily attendance with time in and time out</li>
+        <li><strong>Attendance Monitoring:</strong> Generate reports by employee or date range with salary calculations</li>
+    </ul>
+</div>
+{% endblock %}

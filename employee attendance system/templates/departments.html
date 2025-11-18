@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Departments Management{% endblock %}
+
+{% block content %}
+<h2>Departments Management</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('index') }}" class="btn">Back to Menu</a>
+</div>
+
+<!-- Add Department Form -->
+<h3>Add a Department Here</h3>
+<form method="POST" action="{{ url_for('add_department') }}">
+    <div class="form-inline">
+        <div class="form-group">
+            <label for="depCode">Code:</label>
+            <input type="number" id="depCode" name="depCode" required>
+        </div>
+
+        <div class="form-group">
+            <label for="depName">Name:</label>
+            <input type="text" id="depName" name="depName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="depHead">Head:</label>
+            <input type="text" id="depHead" name="depHead" required>
+        </div>
+
+        <div class="form-group">
+            <label for="depTelNo">Tel. No.:</label>
+            <input type="text" id="depTelNo" name="depTelNo" required>
+        </div>
+    </div>
+
+    <input type="submit" value="Add Department">
+</form>
+
+<!-- View All Departments -->
+<h3>All Departments</h3>
+{% if departments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Head</th>
+                <th>Tel. No.</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in departments %}
+            <tr>
+                <td>{{ dept['depCode'] }}</td>
+                <td>{{ dept['depName'] }}</td>
+                <td>{{ dept['depHead'] }}</td>
+                <td>{{ dept['depTelNo'] }}</td>
+                <td>
+                    <button onclick="showUpdateForm({{ dept['depCode'] }}, '{{ dept['depName'] }}', '{{ dept['depHead'] }}', '{{ dept['depTelNo'] }}')" class="btn-success btn-small">Edit</button>
+                    <form method="POST" action="{{ url_for('delete_department', dep_code=dept['depCode']) }}" style="display: inline;" onsubmit="return confirm('Delete this department?');">
+                        <button type="submit" class="btn-danger btn-small">Del</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No departments found.</p>
+{% endif %}
+
+<!-- Update Form -->
+<div id="updateForm" class="update-form" style="display: none;">
+    <h3>Update Department</h3>
+    <form method="POST" id="updateDeptForm">
+        <div class="form-inline">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="updateName" name="depName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Head:</label>
+                <input type="text" id="updateHead" name="depHead" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tel. No.:</label>
+                <input type="text" id="updateTel" name="depTelNo" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-success">Update</button>
+        <button type="button" onclick="hideUpdateForm()" class="btn">Cancel</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showUpdateForm(code, name, head, tel) {
+    document.getElementById('updateForm').style.display = 'block';
+    document.getElementById('updateName').value = name;
+    document.getElementById('updateHead').value = head;
+    document.getElementById('updateTel').value = tel;
+    document.getElementById('updateDeptForm').action = '/departments/update/' + code;
+}
+
+function hideUpdateForm() {
+    document.getElementById('updateForm').style.display = 'none';
+}
+</script>
+{% endblock %}

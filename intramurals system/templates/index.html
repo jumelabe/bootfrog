@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - UC Main Intramurals System{% endblock %}
+
+{% block content %}
+<h2>Welcome to UC Main Intramurals System</h2>
+
+<p style="text-align: center; margin: 20px 0;">
+    Manage your intramurals activities, events, and participants all in one place.
+</p>
+
+<div style="display: flex; gap: 20px; justify-content: center; margin: 30px 0;">
+    <div style="background: #f9f9f9; padding: 20px; border: 1px solid #ddd; width: 300px; text-align: center;">
+        <h3>Register</h3>
+        <p>Create a new account to participate in intramurals activities.</p>
+        <br>
+        <a href="{{ url_for('register') }}" class="btn">Register Now</a>
+    </div>
+
+    <div style="background: #f9f9f9; padding: 20px; border: 1px solid #ddd; width: 300px; text-align: center;">
+        <h3>Login</h3>
+        <p>Already have an account? Login to access your dashboard.</p>
+        <br>
+        <a href="{{ url_for('login') }}" class="btn">Login</a>
+    </div>
+</div>
+
+<div style="background: #f9f9f9; padding: 20px; border: 1px solid #ddd; margin-top: 30px;">
+    <h3>About the System</h3>
+    <p>The UC Main Intramurals System is designed to manage:</p>
+    <ul style="margin-left: 30px; margin-top: 10px;">
+        <li><strong>Athletic Events:</strong> Sports competitions and tournaments</li>
+        <li><strong>Cultural Events:</strong> Cultural performances and showcases</li>
+        <li><strong>Academic Events:</strong> Quiz bees and academic competitions</li>
+    </ul>
+
+    <h3 style="margin-top: 20px;">User Roles</h3>
+    <ul style="margin-left: 30px; margin-top: 10px;">
+        <li><span class="role-badge role-admin">ADMIN</span> - Manages departments and system settings</li>
+        <li><span class="role-badge role-tournament-manager">TOURNAMENT MANAGER</span> - Creates and manages events</li>
+        <li><span class="role-badge role-coach">COACH</span> - Guides and manages athletes</li>
+        <li><span class="role-badge role-dean">DEAN</span> - Oversees department activities</li>
+        <li><span class="role-badge role-athlete">ATHLETE</span> - Participates in events</li>
+    </ul>
+</div>
+{% endblock %}

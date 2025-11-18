@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Employees Management{% endblock %}
+
+{% block content %}
+<h2>Employees Management</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('index') }}" class="btn">Back to Menu</a>
+</div>
+
+<!-- Add Employee Form -->
+<h3>Add an Employee Here</h3>
+<form method="POST" action="{{ url_for('add_employee') }}">
+    <div class="form-inline">
+        <div class="form-group">
+            <label for="empID">Employee ID:</label>
+            <input type="number" id="empID" name="empID" required>
+        </div>
+
+        <div class="form-group">
+            <label for="depCode">Department:</label>
+            <select id="depCode" name="depCode" required>
+                <option value="">Select Department</option>
+                {% for dept in departments %}
+                <option value="{{ dept['depCode'] }}">{{ dept['depName'] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="empFName">First Name:</label>
+            <input type="text" id="empFName" name="empFName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="empLName">Last Name:</label>
+            <input type="text" id="empLName" name="empLName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="empRPH">Rate Per Hour:</label>
+            <input type="number" id="empRPH" name="empRPH" step="0.01" required>
+        </div>
+    </div>
+
+    <input type="submit" value="Add Employee">
+</form>
+
+<!-- View All Employees -->
+<h3>All Employees</h3>
+{% if employees %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Dept.</th>
+                <th>Lastname</th>
+                <th>Firstname</th>
+                <th>Rate/Hour</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp['empID'] }}</td>
+                <td>{{ emp['depName'] }}</td>
+                <td>{{ emp['empLName'] }}</td>
+                <td>{{ emp['empFName'] }}</td>
+                <td>{{ emp['empRPH'] }}</td>
+                <td>
+                    <button onclick="showUpdateForm({{ emp['empID'] }}, {{ emp['depCode'] }}, '{{ emp['empFName'] }}', '{{ emp['empLName'] }}', {{ emp['empRPH'] }})" class="btn-success btn-small">Edit</button>
+                    <form method="POST" action="{{ url_for('delete_employee', emp_id=emp['empID']) }}" style="display: inline;" onsubmit="return confirm('Delete this employee?');">
+                        <button type="submit" class="btn-danger btn-small">Del</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No employees found.</p>
+{% endif %}
+
+<!-- Update Form -->
+<div id="updateForm" class="update-form" style="display: none;">
+    <h3>Update Employee</h3>
+    <form method="POST" id="updateEmpForm">
+        <div class="form-inline">
+            <div class="form-group">
+                <label>Department:</label>
+                <select id="updateDepCode" name="depCode" required>
+                    {% for dept in departments %}
+                    <option value="{{ dept['depCode'] }}">{{ dept['depName'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>First Name:</label>
+                <input type="text" id="updateFName" name="empFName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name:</label>
+                <input type="text" id="updateLName" name="empLName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Rate Per Hour:</label>
+                <input type="number" id="updateRPH" name="empRPH" step="0.01" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-success">Update</button>
+        <button type="button" onclick="hideUpdateForm()" class="btn">Cancel</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showUpdateForm(empID, depCode, fname, lname, rph) {
+    document.getElementById('updateForm').style.display = 'block';
+    document.getElementById('updateDepCode').value = depCode;
+    document.getElementById('updateFName').value = fname;
+    document.getElementById('updateLName').value = lname;
+    document.getElementById('updateRPH').value = rph;
+    document.getElementById('updateEmpForm').action = '/employees/update/' + empID;
+}
+
+function hideUpdateForm() {
+    document.getElementById('updateForm').style.display = 'none';
+}
+</script>
+{% endblock %}

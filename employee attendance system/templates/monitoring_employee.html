@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitoring by Employee{% endblock %}
+
+{% block content %}
+<h2>Attendance Monitoring by Employee</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('monitoring') }}" class="btn">Back to Monitoring</a>
+</div>
+
+<!-- Employee Selection Form -->
+<h3>Select Employee</h3>
+<form method="POST" action="{{ url_for('monitoring_employee') }}">
+    <div class="form-group" style="max-width: 400px;">
+        <label for="empID">Employee ID:</label>
+        <input type="number" id="empID" name="empID" required>
+    </div>
+    <input type="submit" value="View Attendance">
+</form>
+
+{% if employee %}
+<!-- Employee Information -->
+<div style="margin-top: 30px;">
+    <h3>Employee Information</h3>
+    <div style="background: #f9f9f9; padding: 15px; border: 1px solid #ddd;">
+        <p><strong>Employee ID:</strong> {{ employee['empID'] }}</p>
+        <p><strong>Name:</strong> {{ employee['empLName'] }}, {{ employee['empFName'] }}</p>
+        <p><strong>Department:</strong> {{ employee['depName'] }}</p>
+        <p><strong>Rate Per Hour:</strong> {{ employee['empRPH'] }}</p>
+    </div>
+</div>
+
+<!-- Attendance Records -->
+<h3>Attendance Records</h3>
+{% if records %}
+    <table>
+        <thead>
+            <tr>
+                <th>RN</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Hours Worked</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record['attRN'] }}</td>
+                <td>{{ record['attTimeIn'] }}</td>
+                <td>{{ record['attTimeOut'] }}</td>
+                <td>{{ record['hours'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Summary -->
+    <div class="summary-box">
+        <h3>Summary</h3>
+        <div class="summary-item">
+            <span class="summary-label">Total Hours Worked:</span>
+            <span class="summary-value">{{ total_hours }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Rate Per Hour:</span>
+            <span class="summary-value">{{ employee['empRPH'] }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Total Salary:</span>
+            <span class="summary-value">{{ salary }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Date Generated:</span>
+            <span>{{ date_generated }}</span>
+        </div>
+    </div>
+{% else %}
+    <p>No attendance records found for this employee.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

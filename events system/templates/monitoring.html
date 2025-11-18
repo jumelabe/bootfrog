@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitoring{% endblock %}
+
+{% block content %}
+<h2>Events Registration Monitoring Page</h2>
+
+<!-- Event Filter -->
+<h3>Filter by Event Name</h3>
+<form method="GET" action="{{ url_for('monitoring') }}">
+    <label>Select Event:</label><br>
+    <select name="event_id" onchange="this.form.submit()">
+        <option value="">-- Select Event --</option>
+        {% for event in events %}
+            <option value="{{ event['evCode'] }}" {% if selected_event_id == event['evCode'] %}selected{% endif %}>
+                {{ event['evName'] }} - {{ event['evDate'] }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+<br>
+
+{% if selected_event_id %}
+    <!-- Event Details -->
+    <h3>Event: {{ event['evName'] }}</h3>
+    <table border="1" width="50%">
+        <tr>
+            <td><b>Date:</b></td>
+            <td>{{ event['evDate'] }}</td>
+        </tr>
+        <tr>
+            <td><b>Venue:</b></td>
+            <td>{{ event['evVenue'] }}</td>
+        </tr>
+        <tr>
+            <td><b>Reg Fee:</b></td>
+            <td>${{ "%.2f"|format(event['evRFee']) }}</td>
+        </tr>
+    </table>
+    <br>
+
+    <!-- Registrations Table -->
+    {% if registrations %}
+        <h3>Registrations</h3>
+        <table border="1">
+            <tr>
+                <th>Event Name</th>
+                <th>Participant Full Name</th>
+                <th>Registration Date</th>
+                <th>Registration Fee Paid</th>
+            </tr>
+            {% for registration in registrations %}
+            <tr>
+                <td>{{ registration['evName'] }}</td>
+                <td>{{ registration['participantName'] }}</td>
+                <td>{{ registration['regDate'] }}</td>
+                <td>${{ "%.2f"|format(registration['regTotFee']) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+
+        <!-- Aggregate Statistics -->
+        <h3>Statistics</h3>
+        <table border="1" width="70%">
+            <tr>
+                <td><b>1. Total Records (count):</b></td>
+                <td><b>{{ total_records }}</b></td>
+            </tr>
+            <tr>
+                <td><b>2. Total Fees Paid (sum):</b></td>
+                <td><b>${{ "%.2f"|format(total_fees_paid) }}</b></td>
+            </tr>
+            <tr>
+                <td><b>3. Total Discounts:</b></td>
+                <td><b>${{ "%.2f"|format(total_discounts) }}</b></td>
+            </tr>
+        </table>
+        <br>
+
+        <p style="background-color: #FFFFCC; padding: 10px; border: 1px solid #999;">
+            <b>How it's calculated:</b><br>
+            - Total Records = Count of registrations<br>
+            - Total Fees Paid = Sum of all fees<br>
+            - Total Discounts = ({{ total_records }} × ${{ "%.2f"|format(event['evRFee']) }}) - ${{ "%.2f"|format(total_fees_paid) }} = ${{ "%.2f"|format(total_discounts) }}
+        </p>
+    {% else %}
+        <p style="color: red;"><b>No registrations for this event!</b></p>
+    {% endif %}
+{% else %}
+    <center>
+        <p style="background-color: #E0F2F7; padding: 20px; border: 1px solid #999;">
+            <b>Please select an event above to see the stats!</b>
+        </p>
+    </center>
+{% endif %}
+
+{% endblock %}

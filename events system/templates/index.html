@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+<center>
+    <h2>Welcome to My Events Registration System!!!</h2>
+    <p><b>This is my capstone project.</b></p>
+    <br>
+    <p>Choose what you want to do:</p>
+    <br><br>
+
+    <table border="2" width="80%">
+        <tr>
+            <td align="center">
+                <h3>EVENTS</h3>
+                <p>Add, edit, delete events</p>
+                <a href="{{ url_for('events') }}"><button>Click Here</button></a>
+            </td>
+            <td align="center">
+                <h3>PARTICIPANTS</h3>
+                <p>Manage all participants</p>
+                <a href="{{ url_for('participants') }}"><button>Click Here</button></a>
+            </td>
+        </tr>
+        <tr>
+            <td align="center">
+                <h3>REGISTRATION</h3>
+                <p>Register people to events</p>
+                <a href="{{ url_for('register') }}"><button>Click Here</button></a>
+            </td>
+            <td align="center">
+                <h3>MONITORING</h3>
+                <p>See reports and stats</p>
+                <a href="{{ url_for('monitoring') }}"><button>Click Here</button></a>
+            </td>
+        </tr>
+    </table>
+    <br><br>
+    <hr>
+    <p><i>Thank you for using my system!</i></p>
+</center>
+{% endblock %}

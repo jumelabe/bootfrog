@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+<h2>Thank You for Voting!</h2>
+
+<p>Your vote has been recorded successfully.</p>
+
+<p>What to do next:</p>
+<ul>
+    <li><a href="{{ url_for('tally') }}">View Election Results</a></li>
+    <li><a href="{{ url_for('winners') }}">View Winners</a></li>
+    <li><a href="{{ url_for('index') }}">Go to Home Page</a></li>
+</ul>
+
+<p><b>Remember:</b> You can only vote once.</p>
+{% endblock %}

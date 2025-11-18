@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Attendance Monitoring{% endblock %}
+
+{% block content %}
+<h2>Attendance Monitoring</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('index') }}" class="btn">Back to Menu</a>
+</div>
+
+<p style="font-size: 18px; margin-bottom: 20px;">Select monitoring type:</p>
+
+<div class="menu-grid">
+    <div class="menu-card">
+        <h3>By Employee</h3>
+        <p>View attendance records and calculate salary for a specific employee</p>
+        <a href="{{ url_for('monitoring_employee') }}" class="btn" style="margin-top: 15px;">Monitor by Employee</a>
+    </div>
+
+    <div class="menu-card">
+        <h3>By Date Range</h3>
+        <p>View all attendance records within a specific date range</p>
+        <a href="{{ url_for('monitoring_daterange') }}" class="btn" style="margin-top: 15px;">Monitor by Date Range</a>
+    </div>
+</div>
+
+<div style="background: #f9f9f9; padding: 20px; border: 1px solid #ddd; margin-top: 30px;">
+    <h3>Monitoring Features</h3>
+    <ul style="margin-left: 30px; line-height: 2;">
+        <li><strong>By Employee:</strong> View all attendance records for a specific employee with total hours worked and salary calculation</li>
+        <li><strong>By Date Range:</strong> View all attendance records within a date range with total hours summary</li>
+    </ul>
+</div>
+{% endblock %}

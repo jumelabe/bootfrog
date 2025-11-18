@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}UC Main Intramurals System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>UC Main Intramurals System</h1>
+        <p>University of Cebu - Main Campus</p>
+    </header>
+
+    {% if session.get('userName') %}
+    <div class="user-info">
+        <span>Logged in as: <strong>{{ session.get('userName') }}</strong></span>
+        <span class="role-badge role-{{ session.get('role', '').replace(' ', '-') }}">{{ session.get('role', '').upper() }}</span>
+        <a href="{{ url_for('logout') }}" style="color: #d32f2f; text-decoration: none; font-weight: bold;">Logout</a>
+    </div>
+    {% endif %}
+
+    {% if session.get('userName') %}
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            {% if session.get('role') == 'admin' %}
+                <li><a href="{{ url_for('admin_departments') }}">Department Management</a></li>
+            {% endif %}
+            {% if session.get('role') == 'tournament manager' %}
+                <li><a href="{{ url_for('tournament_events') }}">Event Management</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('complete_profile') }}">My Profile</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2025 UC Main Intramurals System</p>
+    </footer>
+</body>
+</html>

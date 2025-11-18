@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Department Management - UC Main Intramurals System{% endblock %}
+
+{% block content %}
+<h2>Department Management</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+
+<!-- Add Department Form -->
+<h3>Add New Department</h3>
+<form method="POST" action="{{ url_for('add_department') }}">
+    <div class="form-group">
+        <label for="deptName">Department Name:</label>
+        <input type="text" id="deptName" name="deptName" placeholder="e.g., College of Engineering" required>
+    </div>
+
+    <input type="submit" value="Add Department">
+</form>
+
+<!-- View All Departments -->
+<h3>All Departments</h3>
+{% if departments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Department ID</th>
+                <th>Department Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dept in departments %}
+            <tr>
+                <td>{{ dept['deptID'] }}</td>
+                <td>{{ dept['deptName'] }}</td>
+                <td>
+                    <button onclick="showUpdateForm({{ dept['deptID'] }}, '{{ dept['deptName'] }}')" class="btn-success" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                    <form method="POST" action="{{ url_for('delete_department', dept_id=dept['deptID']) }}" style="display: inline;" onsubmit="return confirm('Delete this department?');">
+                        <button type="submit" class="btn-danger" style="padding: 5px 10px; font-size: 12px;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No departments found. Add your first department above!</p>
+{% endif %}
+
+<!-- Update Form (Hidden by default) -->
+<div id="updateForm" style="display: none; background: #fff9e6; padding: 20px; border: 2px solid #f39c12; margin-top: 20px;">
+    <h3>Update Department</h3>
+    <form method="POST" id="updateDeptForm">
+        <div class="form-group">
+            <label for="updateDeptName">Department Name:</label>
+            <input type="text" id="updateDeptName" name="deptName" required>
+        </div>
+
+        <button type="submit" class="btn-success">Update</button>
+        <button type="button" onclick="hideUpdateForm()" class="btn">Cancel</button>
+    </form>
+</div>
+
+<script>
+function showUpdateForm(deptID, deptName) {
+    document.getElementById('updateForm').style.display = 'block';
+    document.getElementById('updateDeptName').value = deptName;
+    document.getElementById('updateDeptForm').action = '/admin/departments/update/' + deptID;
+}
+
+function hideUpdateForm() {
+    document.getElementById('updateForm').style.display = 'none';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Event Management - UC Main Intramurals System{% endblock %}
+
+{% block content %}
+<h2>Event Management</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+
+<!-- Add Event Form -->
+<h3>Create New Event</h3>
+<form method="POST" action="{{ url_for('add_event') }}">
+    <div class="form-group">
+        <label for="category">Category:</label>
+        <select id="category" name="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Athletic">Athletic</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Academic">Academic</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="eventName">Event Name:</label>
+        <input type="text" id="eventName" name="eventName" placeholder="e.g., Volleyball Men, Chess" required>
+    </div>
+
+    <div class="form-group">
+        <label for="noOfParticipant">Number of Participants:</label>
+        <input type="number" id="noOfParticipant" name="noOfParticipant" min="1" required>
+    </div>
+
+    <input type="submit" value="Create Event">
+</form>
+
+<!-- View All Events -->
+<h3>All Events</h3>
+{% if events %}
+    <table>
+        <thead>
+            <tr>
+                <th>Event ID</th>
+                <th>Category</th>
+                <th>Event Name</th>
+                <th>Participants</th>
+                <th>Manager</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+            <tr>
+                <td>{{ event['eventID'] }}</td>
+                <td><span style="background:
+                    {% if event['category'] == 'Athletic' %}#4CAF50
+                    {% elif event['category'] == 'Cultural' %}#9C27B0
+                    {% else %}#2196F3{% endif %};
+                    color: white; padding: 3px 8px; border-radius: 3px; font-size: 11px;">{{ event['category'] }}</span></td>
+                <td>{{ event['eventName'] }}</td>
+                <td>{{ event['noOfParticipant'] }}</td>
+                <td>{{ event['managerName'] if event['managerName'] else 'Not Assigned' }}</td>
+                <td>
+                    <button onclick="showUpdateForm({{ event['eventID'] }}, '{{ event['category'] }}', '{{ event['eventName'] }}', {{ event['noOfParticipant'] }})" class="btn-success" style="padding: 5px 10px; font-size: 12px;">Edit</button>
+                    <form method="POST" action="{{ url_for('delete_event', event_id=event['eventID']) }}" style="display: inline;" onsubmit="return confirm('Delete this event?');">
+                        <button type="submit" class="btn-danger" style="padding: 5px 10px; font-size: 12px;">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No events found. Create your first event above!</p>
+{% endif %}
+
+<!-- Update Form (Hidden by default) -->
+<div id="updateForm" style="display: none; background: #fff9e6; padding: 20px; border: 2px solid #f39c12; margin-top: 20px;">
+    <h3>Update Event</h3>
+    <form method="POST" id="updateEventForm">
+        <div class="form-group">
+            <label for="updateCategory">Category:</label>
+            <select id="updateCategory" name="category" required>
+                <option value="Athletic">Athletic</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Academic">Academic</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="updateEventName">Event Name:</label>
+            <input type="text" id="updateEventName" name="eventName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="updateParticipants">Number of Participants:</label>
+            <input type="number" id="updateParticipants" name="noOfParticipant" min="1" required>
+        </div>
+
+        <button type="submit" class="btn-success">Update</button>
+        <button type="button" onclick="hideUpdateForm()" class="btn">Cancel</button>
+    </form>
+</div>
+
+<script>
+function showUpdateForm(eventID, category, eventName, participants) {
+    document.getElementById('updateForm').style.display = 'block';
+    document.getElementById('updateCategory').value = category;
+    document.getElementById('updateEventName').value = eventName;
+    document.getElementById('updateParticipants').value = participants;
+    document.getElementById('updateEventForm').action = '/tournament/events/update/' + eventID;
+}
+
+function hideUpdateForm() {
+    document.getElementById('updateForm').style.display = 'none';
+}
+</script>
+{% endblock %}

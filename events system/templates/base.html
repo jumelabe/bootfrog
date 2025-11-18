@@ -1,0 +1,38 @@
+<html>
+<head>
+    <title>{% block title %}Events System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>*** EVENTS REGISTRATION SYSTEM ***</h1>
+        <p>Welcome to my website!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">HOME</a></li>
+            <li><a href="{{ url_for('events') }}">EVENTS</a></li>
+            <li><a href="{{ url_for('participants') }}">PARTICIPANTS</a></li>
+            <li><a href="{{ url_for('register') }}">REGISTER</a></li>
+            <li><a href="{{ url_for('monitoring') }}">MONITORING</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>Copyright 2025 - Made by Student</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome to the Election System</h2>
+
+<p>This is an online voting system. Please vote for your preferred candidates.</p>
+
+<h3>Menu</h3>
+<ul>
+    <li><a href="{{ url_for('login') }}">Vote Now</a></li>
+    <li><a href="{{ url_for('tally') }}">View Results</a></li>
+    <li><a href="{{ url_for('winners') }}">View Winners</a></li>
+    <li><a href="{{ url_for('admin_dashboard') }}">Admin Panel</a></li>
+</ul>
+
+<h3>How to Vote</h3>
+<ol>
+    <li>Login with your Voter ID and Password</li>
+    <li>Select your candidates</li>
+    <li>Submit your vote</li>
+    <li><b>Note: You can only vote once!</b></li>
+</ol>
+
+<p><a href="{{ url_for('login') }}">Click here to start voting</a></p>
+{% endblock %}

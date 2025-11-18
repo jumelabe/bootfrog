@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Complete Profile - UC Main Intramurals System{% endblock %}
+
+{% block content %}
+<h2>{% if profile %}Update{% else %}Complete{% endif %} Profile</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn">Back to Dashboard</a>
+</div>
+
+{% if role in ['tournament manager', 'coach', 'dean'] %}
+    <h3>{{ role.title() }} Profile</h3>
+    <form method="POST" action="{{ url_for('complete_profile') }}">
+        <div class="form-group">
+            <label for="fName">First Name:</label>
+            <input type="text" id="fName" name="fName" value="{{ profile['fName'] if profile else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lName">Last Name:</label>
+            <input type="text" id="lName" name="lName" value="{{ profile['lName'] if profile else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number:</label>
+            <input type="text" id="mobile" name="mobile" value="{{ profile['mobile'] if profile else '' }}" placeholder="09XXXXXXXXX" required>
+        </div>
+
+        <div class="form-group">
+            <label for="deptID">Department:</label>
+            <select id="deptID" name="deptID">
+                <option value="">-- Select Department --</option>
+                {% for dept in departments %}
+                    <option value="{{ dept['deptID'] }}" {% if profile and profile['deptID'] == dept['deptID'] %}selected{% endif %}>
+                        {{ dept['deptName'] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <input type="submit" value="{% if profile %}Update{% else %}Save{% endif %} Profile">
+    </form>
+
+{% elif role == 'admin' %}
+    <div style="background: #e8f4f8; padding: 20px; border: 1px solid #b8e0f0;">
+        <h3>Admin Account</h3>
+        <p>Admin accounts do not require additional profile information.</p>
+        <p><strong>Username:</strong> {{ session.get('userName') }}</p>
+        <p><strong>Role:</strong> <span class="role-badge role-admin">ADMIN</span></p>
+    </div>
+
+{% elif role == 'athlete' %}
+    <div class="message info">
+        <p>Athlete profile creation is managed by coaches and deans. Please contact your department for profile setup.</p>
+    </div>
+
+{% endif %}
+{% endblock %}

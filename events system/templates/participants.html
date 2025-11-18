@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Participants Management{% endblock %}
+
+{% block content %}
+<h2>Participants Management Page</h2>
+
+<!-- Add Participant Form -->
+<h3>Add New Participant</h3>
+<form method="POST" action="{{ url_for('add_participant') }}">
+    <label>First Name:</label><br>
+    <input type="text" name="partFName" required><br>
+
+    <label>Last Name:</label><br>
+    <input type="text" name="partLName" required><br>
+
+    <label>Discount Rate (0.10 = 10%):</label><br>
+    <input type="number" name="partDiscRate" step="0.01" min="0" max="1" required><br><br>
+
+    <input type="submit" value="Add Participant">
+</form>
+
+<!-- Search Participant Section -->
+<h3>Search Participant</h3>
+<form method="GET" action="{{ url_for('search_participant') }}">
+    <label>Search by Name or ID:</label><br>
+    <input type="text" name="search" value="{{ search_query if search_query else '' }}"><br>
+    <button type="submit">Search</button>
+    <a href="{{ url_for('participants') }}"><button type="button">Clear</button></a>
+</form>
+<br>
+
+<!-- Search Results for Update/Delete -->
+{% if search_mode and search_results %}
+    <h3>Search Results</h3>
+    {% for participant in search_results %}
+        <table border="2" width="100%">
+            <tr>
+                <td width="70%">
+                    <h3>Update: {{ participant['partFName'] }} {{ participant['partLName'] }}</h3>
+                    <form method="POST" action="{{ url_for('update_participant', participant_id=participant['partID']) }}">
+                        <label>First Name:</label><br>
+                        <input type="text" name="partFName" value="{{ participant['partFName'] }}" required><br>
+
+                        <label>Last Name:</label><br>
+                        <input type="text" name="partLName" value="{{ participant['partLName'] }}" required><br>
+
+                        <label>Discount Rate:</label><br>
+                        <input type="number" name="partDiscRate" step="0.01" min="0" max="1" value="{{ participant['partDiscRate'] }}" required><br><br>
+
+                        <button type="submit" class="btn-success">Update</button>
+                    </form>
+                </td>
+                <td width="30%">
+                    <h3>Delete</h3>
+                    <p><b>ID:</b> {{ participant['partID'] }}</p>
+                    <p><b>Name:</b> {{ participant['partFName'] }} {{ participant['partLName'] }}</p>
+                    <form method="POST" action="{{ url_for('delete_participant', participant_id=participant['partID']) }}" onsubmit="return confirm('Are you sure?');">
+                        <button type="submit" class="btn-danger">DELETE</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <br>
+    {% endfor %}
+{% elif search_mode %}
+    <p style="color: red;"><b>No participants found!</b></p>
+{% endif %}
+
+<!-- View All Participants -->
+<h3>All Participants</h3>
+{% if participants %}
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Discount Rate</th>
+        </tr>
+        {% for participant in participants %}
+        <tr>
+            <td>{{ participant['partID'] }}</td>
+            <td>{{ participant['partFName'] }}</td>
+            <td>{{ participant['partLName'] }}</td>
+            <td>{{ "%.2f"|format(participant['partDiscRate']) }} ({{ "%.0f"|format(participant['partDiscRate'] * 100) }}%)</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p><i>No participants yet!</i></p>
+{% endif %}
+
+{% endblock %}

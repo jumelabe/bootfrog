@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<p>Manage the election system:</p>
+
+<ul>
+    <li><a href="{{ url_for('admin_positions') }}">Manage Positions</a></li>
+    <li><a href="{{ url_for('admin_candidates') }}">Manage Candidates</a></li>
+    <li><a href="{{ url_for('admin_voters') }}">Manage Voters</a></li>
+</ul>
+
+<p>View results:</p>
+<ul>
+    <li><a href="{{ url_for('tally') }}">View Results</a></li>
+    <li><a href="{{ url_for('winners') }}">View Winners</a></li>
+</ul>
+
+<p><a href="{{ url_for('index') }}">Back to Home</a></p>
+{% endblock %}
